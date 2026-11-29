@@ -27,7 +27,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
       # always() so state is saved even if one source errored (npm start exits 1) after alerting
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && hashFiles('state.json') != ''
         with:
           path: state.json
           key: valence-state-${{ github.run_id }}
