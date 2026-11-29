@@ -1,0 +1,19 @@
+{
+  "name": "valence-watch",
+  "version": "1.0.0",
+  "description": "Discord alerts when a Coda/Tenet weapon's Valence bonus beats a threshold",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "debug": "tsx scripts/debug.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

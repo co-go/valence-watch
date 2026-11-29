@@ -1,0 +1,33 @@
+name: valence-watch
+on:
+  schedule:
+    - cron: "15 0 * * *"   # once a day, shortly after the 00:00 UTC rotation
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      # state.json remembers what was already alerted so each value only pings once.
+      - uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: valence-state-${{ github.run_id }}
+          restore-keys: valence-state-
+      - run: npm start
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      # always() so state is saved even if one source errored (npm start exits 1) after alerting
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state.json
+          key: valence-state-${{ github.run_id }}

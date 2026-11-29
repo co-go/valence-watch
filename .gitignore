@@ -1,0 +1,5 @@
+.env
+state.json
+debug_output/
+node_modules/
+_to_delete/
